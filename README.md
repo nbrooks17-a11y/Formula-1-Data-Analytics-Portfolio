@@ -88,4 +88,217 @@ Missing values were evaluated according to their analytical significance rather 
 
 Missing-value placeholders were standardized, relevant numerical and date fields were converted into appropriate data types, and legitimate race outcomes were maintained.
 
----
+
+
+## Part B — Data Cleaning, Transformation and Statistics
+
+### B1. Data Cleaning Methodology
+
+Data cleaning and transformation were performed using Google Sheets, with the completed workbook exported in Microsoft Excel (.xlsx) format.
+
+The original Results dataset contained 26,759 records and 18 variables. A separate Cleaned Data worksheet was created to preserve the integrity of the original dataset and support reproducibility.
+
+The cleaning process included:
+
+- Assessment of missing values across the original variables.
+- Validation of primary key uniqueness.
+- Verification of foreign key relationships.
+- Replacement of 122,887 missing-value placeholders with blank cells in the Results dataset.
+- Conversion of relevant fields into appropriate numerical data types.
+- Preservation of legitimate historical race outcomes.
+
+No duplicate primary keys were identified, and no race records were removed during the documented cleaning process.
+
+A reproducible Cleaning Log was maintained to document the identified issues, cleaning actions, methods, affected values and justifications.
+
+### B2. Data Transformation and Calculated Columns
+
+Three calculated columns were introduced to support further analysis.
+
+| Calculated Column | Purpose |
+|---|---|
+| Race Year | Retrieves the championship season associated with each race result |
+| Positions Gained | Calculates the difference between starting grid position and final finishing position |
+| Race Outcome | Classifies race results according to their recorded outcomes |
+
+These transformations expanded the Results dataset from 18 original variables to 21 analytical variables.
+
+### B3. Descriptive Statistics
+
+Descriptive statistics were calculated for Points, Laps Completed, Fastest Lap Speed and Positions Gained.
+
+| Statistic | Points | Laps Completed | Fastest Lap Speed | Positions Gained |
+|---|---:|---:|---:|---:|
+| Count | 26,759 | 26,759 | 8,252 | 15,746 |
+| Mean | 1.99 | 46.30 | 204.12 | 3.02 |
+| Median | 0 | 53 | 204.89 | 2 |
+| Mode | 0 | 0 | 207.07 | 0 |
+| Standard Deviation | 4.35 | 29.50 | 21.38 | 5.10 |
+| Minimum | 0 | 0 | 89.54 | -27 |
+| Maximum | 50 | 200 | 257.32 | 30 |
+
+The differences in observation counts reflect the availability of valid data for each analytical variable.
+
+### B4. Outlier Detection and Verification
+
+The Interquartile Range (IQR) method was applied to the Laps Completed variable to identify potential statistical outliers.
+
+| Outlier Assessment | Value |
+|---|---:|
+| First Quartile (Q1) | 23 |
+| Third Quartile (Q3) | 66 |
+| Interquartile Range | 43 |
+| Lower Boundary | -41.5 |
+| Upper Boundary | 130.5 |
+| Maximum Observed Value | 200 |
+| Outlier Status | Outlier Detected |
+| Race | Indianapolis 500 |
+| Year | 1960 |
+
+The maximum observed value of 200 laps exceeded the upper outlier boundary of 130.5 laps.
+
+The observation was traced to the 1960 Indianapolis 500. Rather than treating this observation as a data entry error, it was retained because it represents a historical race with a different race distance and format.
+
+This demonstrates the importance of contextual verification before removing statistical outliers.
+
+### B5. Exploratory Data Visualization
+
+Two histograms were developed to examine the distributions of selected numerical variables.
+
+**Distribution of Laps Completed**
+
+The histogram illustrates the distribution of completed laps across historical race results. The presence of unusually high lap counts supports the findings of the IQR outlier assessment.
+
+**Distribution of Points Scored**
+
+The histogram demonstrates a strongly right-skewed distribution, with most observations recording relatively low points and a smaller proportion recording substantially higher values.
+
+Historical changes in Formula 1 scoring systems should be considered when interpreting this distribution.
+
+Both exploratory charts are available within the accompanying Excel workbook.
+
+### B6. Supporting Workbook
+
+(Formula_1_Data_Analytics_Portfolio.xlsx)
+
+The workbook contains the original data, cleaned data, calculated columns, descriptive statistics, exploratory charts, cleaning log, missing-value analysis, data dictionary and data quality assessment.
+
+
+
+## Part C — Relational Querying in SQL
+
+### C1. Relational Database Design
+
+Oracle APEX was used to implement a relational database consisting of six interconnected tables.
+
+The Results table serves as the central analytical table, while the Races, Drivers, Constructors, Circuits and Status tables provide supporting contextual information.
+
+| Database Table | Records | Primary Key |
+|---|---:|---|
+| F1_RESULTS | 26,759 | resultId |
+| F1_RACES | 1,125 | raceId |
+| F1_DRIVERS | 861 | driverId |
+| F1_CONSTRUCTORS | 212 | constructorId |
+| F1_CIRCUITS | 77 | circuitId |
+| F1_STATUS | 139 | statusId |
+
+### C2. Database Relationships
+
+Five one-to-many relationships were identified using primary and foreign keys.
+
+| Parent Table | Child Table | Relationship Key |
+|---|---|---|
+| Circuits | Races | circuitId |
+| Races | Results | raceId |
+| Drivers | Results | driverId |
+| Constructors | Results | constructorId |
+| Status | Results | statusId |
+
+The relational structure supports efficient data retrieval, minimizes unnecessary duplication and enables multitable analytical queries.
+
+### C3. Database Implementation and Validation
+
+The six source CSV files were imported into Oracle APEX.
+
+The accompanying SQL script documents table creation, data import procedures, record count validation, primary key validation and foreign key integrity checks.
+
+Initial referential integrity checks identified no invalid foreign key references across the five relationships.
+
+### C4. Analytical SQL Queries
+
+Six analytical queries were developed to address the four research questions.
+
+| Query | Analytical Objective | Research Question |
+|---|---|---|
+| Q1 | Relationship between starting grid and finishing position | RQ1 |
+| Q2 | Historical constructor win rates | RQ2 |
+| Q3 | Constructor performance across seasons | RQ2 |
+| Q4 | Most frequently recorded causes of retirement | RQ3 |
+| Q5 | Historical retirement rates by season | RQ3 |
+| Q6 | Retirement rates by circuit and geographical location | RQ4 |
+
+The analytical queries demonstrate the application of:
+
+- SELECT and WHERE clauses
+- ORDER BY
+- COUNT, SUM and AVG aggregate functions
+- GROUP BY and HAVING clauses
+- CASE expressions
+- INNER JOIN operations
+- Multitable relational querying
+- Percentage and rate calculations
+
+### C5. Key SQL Findings
+
+#### Starting Grid and Finishing Position
+
+Drivers starting from pole position achieved an average finishing position of 2.36, compared with an average finishing position of 7.92 for drivers starting tenth.
+
+This indicates a positive relationship between starting grid position and final finishing position.
+
+#### Constructor Performance
+
+Among constructors participating in at least 20 races, Mercedes achieved the highest historical win rate.
+
+| Constructor | Win Rate |
+|---|---:|
+| Mercedes | 40.69% |
+| Lotus-Climax | 39.29% |
+| Matra-Ford | 39.13% |
+
+Seasonal analysis also revealed changes in constructor dominance across different championship periods.
+
+#### Causes of Race Retirement
+
+| Retirement Cause | Recorded Retirements |
+|---|---:|
+| Engine | 2,026 |
+| Accident | 1,062 |
+| Collision | 854 |
+| Gearbox | 810 |
+| Spun off | 795 |
+
+Engine failure was the most frequently recorded cause of retirement.
+
+Historical retirement rates also declined substantially over the period studied.
+
+#### Circuit-Level Retirement Rates
+
+| Circuit | Retirement Rate |
+|---|---:|
+| Fair Park | 68.00% |
+| Sebring International Raceway | 66.67% |
+| Phoenix Street Circuit | 60.76% |
+| Le Mans | 60.00% |
+| Donington Park | 60.00% |
+
+Circuit-level retirement rates should be interpreted alongside participation counts, historical racing conditions and differences in racing eras.
+
+### C6. Supporting SQL Files
+
+- [View the Complete SQL Script](F1_Analysis.sql)
+- [Download SQL Script and Query Outputs](F1_SQL_Submission.zip)
+
+The submission archive contains six exported analytical query results and an additional race status validation file.
+
+
