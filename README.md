@@ -72,7 +72,7 @@ The objective is to transform raw racing data into meaningful insights that supp
 The dataset contains historical Formula 1 racing information compiled from the Ergast Motor Racing Database. It organizes race results, constructor performance, driver information, circuit characteristics and race statuses into structured relational CSV files.
 
 ### A4. Data Dictionary
-**Supporting File:** [Download the Complete Data Dictionary](Data_Dictionary.xlsx)
+**Supporting File:** [Download the Complete Data Dictionary](Formula%201%20data%20analytics%20portfolio.xlsx)
 
 The complete 61-variable data dictionary is available in the Data Dictionary worksheet of the accompanying Excel workbook.
 The dictionary includes field names, intended data types, primary and foreign key classifications, and variable descriptions.
@@ -216,7 +216,7 @@ Both exploratory charts are available within the accompanying Excel workbook.
 
 ### B6. Supporting Workbook
 
-[Download the Formula 1 Data Analytics Portfolio Workbook](Formula_1_Data_Analytics_Portfolio.xlsx)
+[Download the Formula 1 Data Analytics Portfolio Workbook](Formula%201%20data%20analytics%20portfolio.xlsx)
 
 
 The workbook contains the original data, cleaned data, calculated columns, descriptive statistics, exploratory charts, cleaning log, missing-value analysis, data dictionary and data quality assessment.
@@ -443,15 +443,20 @@ The project also emphasizes the importance of data quality validation, contextua
 
 ## References
 
-- Vopani. Formula 1 World Championship (1950–2024). Kaggle.
-- Ergast Motor Racing Database. Historical Formula 1 racing data.
+- Vopani. (2024). [Formula 1 World Championship (1950–2024)](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020). Kaggle.
+- [Ergast Motor Racing Database](http://ergast.com/mrd/). Historical Formula 1 racing data.
 - Cisco Networking Academy. Data Analytics Essentials.
+
+**Dataset License:** CC0 — Public Domain, as listed on Kaggle.
+
+
+
 
 ## Project Deliverables
 
 | Deliverable | Access |
 |---|---|
-| Data Dictionary and Excel Analysis | [Excel Workbook](Formula_1_Data_Analytics_Portfolio.xlsx) |
+| Data Dictionary and Excel Analysis || Data Dictionary and Excel Analysis | [Excel Workbook](Formula%201%20data%20analytics%20portfolio.xlsx) |
 | SQL Analysis Script | [SQL Script](F1_Analysis.sql) |
 | SQL Outputs and Implementation Evidence | [SQL Submission Archive](F1_SQL_Submission.zip) |
 | Dashboard Screenshot | [Dashboard Image](Formula_1_Dashboard.png) |
