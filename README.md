@@ -385,3 +385,9 @@ Constructors should prioritize engine reliability, preventive maintenance and ci
 
 Historical retirement rates should be evaluated alongside participation volumes and racing eras to avoid drawing misleading conclusions from small samples or outdated conditions.
 
+
+
+## Part E — Data Ethics and Bias Audit
+
+Although the Formula 1 dataset provides broad historical coverage, several limitations must be considered when interpreting the findings. Changes in technical regulations, safety standards, race calendars, classification rules and vehicle reliability between 1950 and 2024 limit the comparability of results across different racing eras. Historical records may also contain missing or inconsistent information. The exclusion of race results without classified finishing positions from the regression analysis introduces potential selection bias, while circuits with relatively few participations may produce misleadingly high retirement rates. Additionally, the dataset does not sufficiently capture socioeconomic barriers, gender representation or unequal access to professional motorsport. Therefore, historical performance statistics should not be interpreted as definitive measures of individual driver ability, constructor quality or current circuit safety. Responsible interpretation requires transparent documentation of exclusions, consideration of sample sizes and recognition that statistical associations do not establish causation.
+
