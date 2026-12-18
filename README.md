@@ -1,4 +1,41 @@
 
+# Formula 1 Historical Performance Analysis (1950–2024)
+
+### Data Analytics Essentials — Final Portfolio
+
+## Project Overview
+
+This project presents an end-to-end data analytics workflow investigating historical Formula 1 performance between 1950 and 2024.
+
+Using 26,759 race results and six relational data tables, the project examines starting grid positions, constructor competitiveness, vehicle reliability and circuit-level retirement rates.
+
+The analysis demonstrates practical competencies in data preparation, transformation, descriptive statistics, relational database querying, interactive data visualization and ethical data interpretation.
+
+## Tools and Technologies
+
+| Technology | Application |
+|---|---|
+| Google Sheets and Microsoft Excel | Data cleaning, transformation and descriptive statistics |
+| Oracle APEX | Relational database implementation |
+| SQL | Analytical querying and data validation |
+| Tableau Public | Interactive dashboard and data storytelling |
+| GitHub | Portfolio documentation and publication |
+
+## Table of Contents
+
+- [Part A — Problem Definition and Data Dictionary](#part-a--problem-definition-and-data-dictionary)
+- [Part B — Data Cleaning, Transformation and Statistics](#part-b--data-cleaning-transformation-and-statistics)
+- [Part C — Relational Querying in SQL](#part-c--relational-querying-in-sql)
+- [Part D — Interactive Dashboard and Executive Storytelling](#part-d--interactive-dashboard-and-executive-storytelling)
+- [Part E — Data Ethics and Bias Audit](#part-e--data-ethics-and-bias-audit)
+- [Conclusion](#conclusion)
+- [References](#references)
+
+---
+
+
+
+
 ## Part A — Problem Definition and Data Dictionary
 
 ### A1. Problem Definition
@@ -391,3 +428,31 @@ Historical retirement rates should be evaluated alongside participation volumes 
 
 Although the Formula 1 dataset provides broad historical coverage, several limitations must be considered when interpreting the findings. Changes in technical regulations, safety standards, race calendars, classification rules and vehicle reliability between 1950 and 2024 limit the comparability of results across different racing eras. Historical records may also contain missing or inconsistent information. The exclusion of race results without classified finishing positions from the regression analysis introduces potential selection bias, while circuits with relatively few participations may produce misleadingly high retirement rates. Additionally, the dataset does not sufficiently capture socioeconomic barriers, gender representation or unequal access to professional motorsport. Therefore, historical performance statistics should not be interpreted as definitive measures of individual driver ability, constructor quality or current circuit safety. Responsible interpretation requires transparent documentation of exclusions, consideration of sample sizes and recognition that statistical associations do not establish causation.
 
+
+
+
+## Conclusion
+
+This project demonstrates the application of an end-to-end data analytics workflow to historical Formula 1 racing data.
+
+The findings identified a statistically significant relationship between starting grid position and finishing position, substantial variations in constructor competitiveness across racing eras, and a long-term decline in race retirement rates.
+
+The integration of spreadsheet-based data preparation, relational SQL querying and interactive Tableau visualization enabled the transformation of raw historical racing data into meaningful analytical insights.
+
+The project also emphasizes the importance of data quality validation, contextual interpretation of statistical outliers, responsible data analysis and recognition of historical limitations.
+
+## References
+
+- Vopani. Formula 1 World Championship (1950–2024). Kaggle.
+- Ergast Motor Racing Database. Historical Formula 1 racing data.
+- Cisco Networking Academy. Data Analytics Essentials.
+
+## Project Deliverables
+
+| Deliverable | Access |
+|---|---|
+| Data Dictionary and Excel Analysis | [Excel Workbook](Formula_1_Data_Analytics_Portfolio.xlsx) |
+| SQL Analysis Script | [SQL Script](F1_Analysis.sql) |
+| SQL Outputs and Implementation Evidence | [SQL Submission Archive](F1_SQL_Submission.zip) |
+| Dashboard Screenshot | [Dashboard Image](Formula_1_Dashboard.png) |
+| Interactive Tableau Dashboard | [Tableau Public](https://public.tableau.com/views/Formula1HistoricalPerformanceAnalysis1950-2024/Formula1HistoricalPerformanceDashboard) |
