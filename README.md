@@ -205,6 +205,7 @@ The Results table serves as the central analytical table, while the Races, Drive
 
 ### C2. Database Relationships
 
+The relational database schema diagram is included in the [SQL submission archive](F1_SQL_Submission.zip), illustrating the six selected tables and five one-to-many relationships.
 Five one-to-many relationships were identified using primary and foreign keys.
 
 | Parent Table | Child Table | Relationship Key |
