@@ -35,7 +35,7 @@ The objective is to transform raw racing data into meaningful insights that supp
 The dataset contains historical Formula 1 racing information compiled from the Ergast Motor Racing Database. It organizes race results, constructor performance, driver information, circuit characteristics and race statuses into structured relational CSV files.
 
 ### A4. Data Dictionary
-**Supporting File:** (Formula 1 Data Analytics Portfolio.xlsx)
+**Supporting File:** [Download the Complete Data Dictionary](Data_Dictionary.xlsx)
 
 The complete 61-variable data dictionary is available in the Data Dictionary worksheet of the accompanying Excel workbook.
 The dictionary includes field names, intended data types, primary and foreign key classifications, and variable descriptions.
@@ -179,7 +179,8 @@ Both exploratory charts are available within the accompanying Excel workbook.
 
 ### B6. Supporting Workbook
 
-(Formula_1_Data_Analytics_Portfolio.xlsx)
+[Download the Formula 1 Data Analytics Portfolio Workbook](Formula_1_Data_Analytics_Portfolio.xlsx)
+
 
 The workbook contains the original data, cleaned data, calculated columns, descriptive statistics, exploratory charts, cleaning log, missing-value analysis, data dictionary and data quality assessment.
 
