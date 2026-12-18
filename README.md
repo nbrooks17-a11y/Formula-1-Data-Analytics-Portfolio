@@ -304,3 +304,84 @@ Circuit-level retirement rates should be interpreted alongside participation cou
 The submission archive contains six exported analytical query results and an additional race status validation file.
 
 
+
+## Part D — Interactive Dashboard and Executive Storytelling
+
+### D1. Dashboard Overview
+
+An interactive dashboard was developed using Tableau Public to explore historical Formula 1 performance between 1950 and 2024.
+
+The dashboard integrates multiple analytical perspectives to address the four research questions and communicate the findings through interactive data visualization.
+
+**[View the Live Interactive Tableau Dashboard](https://public.tableau.com/views/Formula1HistoricalPerformanceAnalysis1950-2024/Formula1HistoricalPerformanceDashboard)**
+
+### D2. Dashboard Preview
+
+![Formula 1 Historical Performance Dashboard](Formula_1_Dashboard.png)
+
+*Figure 2. Formula 1 Historical Performance Analysis Dashboard (1950–2024).*
+
+### D3. Dashboard Visualizations
+
+The dashboard consists of six visualizations across four distinct chart types.
+
+| Visualization | Chart Type | Analytical Purpose |
+|---|---|---|
+| Starting Grid vs Finishing Position | Scatter Plot | Examine the relationship between starting and finishing positions |
+| Historical Constructor Win Rates | Bar Chart | Compare historical constructor competitiveness |
+| Constructor Performance Across Seasons | Line Chart | Identify changes in constructor dominance between 2010 and 2024 |
+| Most Common Retirement Causes | Bar Chart | Identify the leading causes of race retirement |
+| Historical Retirement Rates | Line Chart | Examine changes in race retirement rates over time |
+| Retirement Rates by Circuit | Geographical Map | Explore geographical variations in race retirement rates |
+
+### D4. Interactive Dashboard Features
+
+Two interactive filters were incorporated to support user-driven exploration.
+
+- **Season Range:** Allows users to examine retirement trends across selected championship seasons.
+- **Select Constructors:** Allows users to compare selected constructors across seasons.
+
+Interactive tooltips provide additional contextual information for individual data points.
+
+### D5. Executive Summary
+
+This project investigates historical Formula 1 performance between 1950 and 2024, focusing on starting grid positions, constructor performance, race retirements and circuit-level retirement rates.
+
+Oracle SQL was used to query and analyse the dataset, while Tableau Public was used to communicate the findings through six interactive visualizations.
+
+#### Finding 1 — Starting grid position is a significant predictor of finishing position.
+
+The regression analysis of 15,746 race results revealed a statistically significant positive relationship between starting grid position and final finishing position (R² = 0.4234, p < 0.0001).
+
+Starting grid position explains approximately 42.34% of the observed variation in finishing position. However, other factors also contribute substantially to race outcomes.
+
+#### Finding 2 — Constructor dominance varies significantly across historical periods.
+
+Mercedes recorded the highest historical win rate of 40.69% among constructors with at least 20 races entered, followed by Lotus-Climax at 39.29% and Matra-Ford at 39.13%.
+
+The analysis of constructor performance between 2010 and 2024 also demonstrates shifts in competitive dominance, particularly between Mercedes and Red Bull.
+
+#### Finding 3 — Race retirement rates have declined substantially over time.
+
+Historical retirement rates frequently ranged between 40% and 50% during the earlier decades of Formula 1, declining to approximately 10% by 2024.
+
+Engine failure was the most frequently recorded retirement cause, accounting for 2,026 retirements, followed by accidents (1,062) and collisions (854).
+
+Circuit-level analysis identified Fair Park as having the highest historical retirement rate of 68.00%, although its relatively small sample of 25 participations should be considered when interpreting this result.
+
+### D6. Actionable Recommendations
+
+#### 1. Prioritize Qualifying Performance
+
+Constructors should invest in qualifying strategies, vehicle setup and driver preparation to improve starting grid positions and increase the likelihood of favourable race outcomes.
+
+#### 2. Benchmark Successful Constructors
+
+Teams should evaluate the performance patterns of historically successful constructors to identify potential opportunities for improving technical development, operational efficiency and competitive strategy.
+
+#### 3. Strengthen Reliability and Circuit-Specific Risk Management
+
+Constructors should prioritize engine reliability, preventive maintenance and circuit-specific preparation.
+
+Historical retirement rates should be evaluated alongside participation volumes and racing eras to avoid drawing misleading conclusions from small samples or outdated conditions.
+
